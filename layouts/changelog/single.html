@@ -46,15 +46,7 @@
         {{ if $isLatest }}
         <h2 id="wydanie-title">To wydanie</h2>
         <p>{{ $release.description }}</p>
-        <div class="release-download-list">
-          {{ range $release.downloads }}
-          <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">
-            <span class="platform-icon platform-icon--{{ .id }}" aria-hidden="true">{{ if eq .id "windows" }}⊞{{ else }}◆{{ end }}</span>
-            <span><strong>{{ .label }}</strong><small>{{ default "Archiwum ZIP" .format }}</small></span>
-            <i aria-hidden="true">↓</i>
-          </a>
-          {{ end }}
-        </div>
+        {{ partial "release-download-list.html" $release }}
         {{ with $release.installation.short }}<p>{{ . }}</p>{{ end }}
         <a class="release-downloads__text-link" href="{{ "pobierz/#instalacja-title" | relURL }}">Instrukcja instalacji →</a>
         <a class="release-downloads__text-link" href="#sterowanie">Sterowanie dla tego wydania →</a>

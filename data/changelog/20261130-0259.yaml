@@ -10,6 +10,10 @@ downloads:
   label: Windows 64-bit
   format: Instalator EXE
   url: https://github.com/MaSzyna-Reloaded/maszyna-reloaded/releases/download/20261130-alpha/maszyna-reloaded-20261130-alpha-windows-setup.exe
+  fallback:
+    label: Pobierz ZIP dla Windows
+    note: Instalator EXE nie działa? Pobierz archiwum ZIP, rozpakuj wszystkie pliki, najlepiej do katalogu z podstawową wersją MaSzyny, i uruchom reloaded.exe.
+    url: https://github.com/MaSzyna-Reloaded/maszyna-reloaded/releases/download/20261130-alpha/maszyna-reloaded-20261130-alpha-windows-template_release-x86_64.zip
 - id: linux
   label: Linux 64-bit
   format: Archiwum ZIP
@@ -19,10 +23,12 @@ installation:
   warning: MaSzyna Reloaded korzysta z danych oryginalnej gry.
   warning_detail: Program spróbuje znaleźć jej katalog automatycznie. Jeśli się nie uda, poprosi o jego wskazanie.
   heading: Windows lub Linux
-  short: 'Windows: uruchom instalator EXE. Linux: rozpakuj ZIP do wybranego katalogu. Przy uruchomieniu gra poszuka danych podstawowej wersji MaSzyny.'
+  short: 'Windows: uruchom instalator EXE (jeśli nie działa, rozpakuj ZIP dla Windows, najlepiej do katalogu gry). Linux: rozpakuj ZIP do wybranego katalogu. Przy uruchomieniu gra poszuka danych podstawowej wersji MaSzyny.'
   steps:
   - title: Windows — uruchom instalator EXE
     description: Uruchom pobrany instalator z końcówką -windows-setup.exe. Po instalacji uruchom grę z menu Start.
+  - title: Instalator nie działa? Użyj ZIP-a
+    description: Jeśli instalatora EXE nie da się pobrać lub uruchomić, pobierz archiwum ZIP dla Windows, rozpakuj wszystkie pliki — najlepiej do katalogu z podstawową wersją MaSzyny — i uruchom reloaded.exe.
   - title: Linux — rozpakuj cały ZIP
     description: Rozpakuj archiwum do wybranego katalogu i uruchom z niego plik reloaded.
   - title: Nie znaleziono gry? Wskaż katalog
