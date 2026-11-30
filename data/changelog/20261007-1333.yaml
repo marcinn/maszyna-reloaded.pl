@@ -17,18 +17,18 @@ downloads:
     url: "https://drive.usercontent.google.com/download?id=1VQkZfEUb9lN9NO1ATWFCtulzrNilHkLD&export=download&confirm=t"
 
 installation:
-  warning_title: "Potrzebna jest oryginalna MaSzyna"
+  warning_title: "Wymagana jest podstawowa wersja MaSzyny"
   warning: "MaSzyna Reloaded korzysta z danych oryginalnej gry."
   warning_detail: "Program spróbuje znaleźć jej katalog automatycznie. Jeśli się nie uda, poprosi o jego wskazanie."
   heading: "Windows lub Linux"
-  short: "Windows: uruchom instalator EXE. Linux: rozpakuj cały ZIP. Program sam poszuka katalogu oryginalnej MaSzyny."
+  short: "Windows: uruchom instalator EXE. Linux: rozpakuj cały ZIP. Program sam poszuka katalogu instalacji podstawowej wersji MaSzyny."
   steps:
     - title: "Windows — uruchom instalator EXE"
       description: "Pobierz instalator, uruchom go i zainstaluj MaSzynę Reloaded."
     - title: "Linux — rozpakuj cały ZIP"
-      description: "Uruchom plik reloaded. Archiwum możesz rozpakować także do katalogu oryginalnej MaSzyny."
+      description: "Rozpakuj archiwum do wybranego katalogu i uruchom z niego plik reloaded."
     - title: "Nie znaleziono gry? Wskaż katalog"
-      description: "Wybierz katalog z zainstalowaną oryginalną MaSzyną w oknie programu."
+      description: "W oknie programu wskaż katalog instalacji podstawowej wersji MaSzyny."
 
 changes:
   - "Dodano ustawienia obrazu, grafiki i katalogu MaSzyny"

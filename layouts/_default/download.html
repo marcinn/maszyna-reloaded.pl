@@ -7,9 +7,9 @@
   <div class="container release-hero__inner">
     <a class="release-back" href="{{ site.Home.RelPermalink }}"><span aria-hidden="true">←</span> Strona główna</a>
     <p class="eyebrow"><span></span> Wydanie do pobrania</p>
-    <h1 class="release-title"><span class="visually-hidden">MaSzyna Reloaded </span><img src="{{ $wordmark.RelPermalink }}" width="{{ $wordmark.Width }}" height="{{ $wordmark.Height }}" alt="" aria-hidden="true"><em>Reloaded · Exe {{ $release.version }}</em></h1>
+    <h1 class="release-title"><span class="visually-hidden">MaSzyna Reloaded </span><img src="{{ $wordmark.RelPermalink }}" width="{{ $wordmark.Width }}" height="{{ $wordmark.Height }}" alt="" aria-hidden="true"><em>Reloaded · Exe</em></h1>
     <div class="release-version">
-      <strong>{{ $release.version }} {{ $release.date }}</strong>
+      <strong>{{ $release.date }}</strong>
       <span>build {{ $release.build }}</span>
     </div>
     <p class="release-lead">{{ $release.summary }}</p>
@@ -32,7 +32,8 @@
         <div>
           <p class="release-label">Ważne przed instalacją</p>
           <h2 id="instalacja-title">{{ $release.installation.warning_title }}</h2>
-          <p><strong>{{ $release.installation.warning }}</strong> {{ $release.installation.warning_detail }}</p>
+          <p>MaSzyna Reloaded jest forkiem symulatora MaSzyna. <strong>Do pracy wymaga instalacji podstawowej wersji symulatora MaSzyna.</strong> {{ $release.installation.warning_detail }}</p>
+          <p>Pobierz podstawową wersję MaSzyny ze <a href="https://store.steampowered.com/app/1033030/MaSzyna/?l=polish">Steam</a> lub z <a href="https://eu07.pl/">EU07.pl</a>.</p>
         </div>
       </aside>
 
@@ -49,7 +50,6 @@
       {{ partial "keymap.html" $release }}
 
       <section class="release-block limitations" aria-labelledby="ograniczenia-title">
-        <p class="release-label">{{ $release.version }}</p>
         <h2 id="ograniczenia-title">Ograniczenia i znane błędy</h2>
         <ul>
           {{ range $release.limitations }}
@@ -81,7 +81,7 @@
       <div class="release-downloads__card">
         <p class="release-label">Build {{ $release.build }}</p>
         <h2 id="pliki-title">Pobierz pliki</h2>
-        <p>Wybierz system operacyjny. Pobieranie rozpocznie się z Google Drive.</p>
+        <p>Wybierz system operacyjny.</p>
         <div class="release-download-list">
           {{ range $release.downloads }}
           <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">
@@ -91,7 +91,7 @@
           </a>
           {{ end }}
         </div>
-        <small class="release-downloads__note">Wersja {{ $release.version | lower }} · bezpłatnie</small>
+        <small class="release-downloads__note">Bezpłatnie</small>
       </div>
     </aside>
   </div>
