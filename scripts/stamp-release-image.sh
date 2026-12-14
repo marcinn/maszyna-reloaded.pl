@@ -10,13 +10,14 @@ readonly BUILD_FONT="${SCRIPT_DIR}/assets/fonts/Kanit-Bold.ttf"
 
 usage() {
   cat <<'EOF'
-Dodaje w lewym dolnym rogu logo MaSzyna Reloaded i numer wydania.
+Dodaje logo MaSzyna Reloaded i numer wydania w wybranym rogu obrazu.
 
 Użycie:
   scripts/stamp-release-image.sh --build YYYYmmdd-HHMM [opcje] OBRAZ
 
 Opcje:
   -b, --build BUILD    numer buildu, np. 20261007-1333 (wymagany)
+      --corner RÓG    top-left, top-right, bottom-left (domyślnie), bottom-right
   -o, --output PLIK    plik wynikowy; domyślnie OBRAZ-stamped.EXT
       --logo PLIK      własny plik logo PNG
   -f, --force          pozwól zastąpić istniejący plik wynikowy
@@ -25,6 +26,7 @@ Opcje:
 Przykład:
   scripts/stamp-release-image.sh \
     --build 20261007-1333 \
+    --corner top-right \
     ~/Screenshots/zrzut.png
 EOF
 }
@@ -38,6 +40,7 @@ build=""
 input=""
 output=""
 logo="$DEFAULT_LOGO"
+corner="bottom-left"
 force=0
 
 while (($#)); do
@@ -55,6 +58,11 @@ while (($#)); do
     --logo)
       (($# >= 2)) || die "opcja $1 wymaga wartości"
       logo="$2"
+      shift 2
+      ;;
+    --corner)
+      (($# >= 2)) || die "opcja $1 wymaga wartości"
+      corner="$2"
       shift 2
       ;;
     -f|--force)
@@ -81,6 +89,14 @@ while (($#)); do
       ;;
   esac
 done
+
+case "$corner" in
+  top-left) gravity=northwest ;;
+  top-right) gravity=northeast ;;
+  bottom-left) gravity=southwest ;;
+  bottom-right) gravity=southeast ;;
+  *) die "nieznany róg: $corner (użyj top-left, top-right, bottom-left lub bottom-right)" ;;
+esac
 
 [[ "$build" =~ ^[0-9]{8}-[0-9]{4}$ ]] || \
   die "numer buildu musi mieć format YYYYmmdd-HHMM"
@@ -157,7 +173,7 @@ magick \
   -font "$LABEL_FONT" \
   -pointsize "$label_size" \
   -kerning "$label_kerning" \
-  label:'PRE-ALPHA BUILD' \
+  label:'ALPHA BUILD' \
   -trim +repage \
   "$label_layer"
 
@@ -193,7 +209,7 @@ magick \
 magick \
   "$input" \
   "$stamp_layer" \
-  -gravity southwest \
+  -gravity "$gravity" \
   -geometry "+${margin}+${margin}" \
   -composite \
   "$output"
